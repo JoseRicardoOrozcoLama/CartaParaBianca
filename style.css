@@ -1,0 +1,116 @@
+*{box-sizing:border-box;}
+
+body{
+  margin:0;
+  min-height:100vh;
+  background:#ffe6ea;
+  display:flex;
+  flex-direction:column;
+  align-items:center;
+  justify-content:center;
+  font-family:Arial;
+}
+
+/* TEXTO */
+.valentine-text{
+  font-size:48px;
+  color:#e63946;
+  margin-bottom:30px;
+  text-align:center;
+  font-family:Georgia, cursive;
+}
+
+/* SOBRE */
+.container{
+  margin-bottom:40px;
+}
+
+.envelope{
+  width:280px;
+  height:180px;
+  background:#e63946;
+  border-radius:14px;
+  position:relative;
+  cursor:pointer;
+  box-shadow:0 18px 35px rgba(0,0,0,.35);
+  display:flex;
+  justify-content:center;
+  align-items:flex-end;
+  padding-bottom:15px;
+  color:white;
+  font-weight:bold;
+}
+
+.flap{
+  position:absolute;
+  width:0;height:0;
+  border-left:140px solid transparent;
+  border-right:140px solid transparent;
+  border-top:90px solid #ff6b6b;
+  top:0;left:0;
+  transform-origin:top;
+  transition:.8s;
+}
+
+.envelope.open .flap{
+  transform:rotateX(180deg);
+}
+
+/* CARTA */
+.display{
+  display:none;
+  gap:35px;
+  justify-content:center;
+  align-items:center;
+  flex-wrap:wrap;
+}
+
+.display.show{
+  display:flex;
+}
+
+.photo-box,.letter{
+  width:300px;
+  background:white;
+  padding:15px;
+  border-radius:20px;
+  text-align:center;
+  box-shadow:0 15px 30px rgba(0,0,0,.3);
+}
+
+.photo-box img,.letter img{
+  width:100%;
+  border-radius:14px;
+}
+
+.letter{
+  width:480px;     /* carta ancha y elegante */
+  max-width:95vw; /* no se sale en celular */
+  background:white;
+  padding:20px;
+  border-radius:22px;
+  text-align:center;
+  box-shadow:0 18px 35px rgba(0,0,0,.3);
+}
+
+
+.hearts{
+  margin-top:6px;
+  font-size:22px;
+  animation:pulse 1.2s infinite;
+}
+
+@keyframes pulse{
+  0%{transform:scale(1);}
+  50%{transform:scale(1.4);}
+  100%{transform:scale(1);}
+}
+
+@media(max-width:900px){
+  .display{
+    flex-direction:column;
+  }
+  .valentine-text{
+    font-size:34px;
+  }
+}
